@@ -15,7 +15,7 @@ Stand 2026-10-08 · Grundlage: journeykit `main` @ `5166e5e` (Schema `1.0`, Beis
 
 Konvention: Journey-`persona.id` = personakit-`id`; Gegenrichtung `relations.journeys` = Journey-`meta.id`. Der übrige `persona`-Block der Journey (name, role, goals, frustrations) bleibt eine Momentaufnahme, damit `journey.json` allein teilbar bleibt und der Viewer offline läuft; Quelle der Wahrheit ist die Persona-Datei (`render -f json`). Mehrere Dateien mit derselben `meta.id` (Hypothese, Synthese) gelten als eine Journey. Ein neues Feld `persona.ref` wäre überflüssig, weil `persona.id` die Bedeutung schon trägt, und kostete in journeykit ein ADR (`additionalProperties: false`). Die ID-Muster passen: personakit `^[a-z0-9]+(-[a-z0-9]+)*$` ist in journeykit gültig, solange die ID mit einem Buchstaben beginnt und höchstens 64 Zeichen hat.
 
-**Befund:** `eltern-neu-in-zuerich` verweist auf `kindergarteneintritt-eltern`, die Journey führt aber `persona.id: eltern-zugezogen`. Die Kopplung besteht heute nur einseitig. Die Korrektur gehört nach journeykit (`persona.id` umbenennen, `persona_hint` bleibt).
+**Abgleich vom 26.12.2026** · [Hypothese und Synthese](https://github.com/malkreide/journeykit/tree/f97ac3a19b9d121055dace5a2714db75ac27e0d2/examples/kindergarteneintritt) führen für `kindergarteneintritt-eltern` die Persona `eltern-neu-in-zuerich`. Die [Persona](../personas/elternkommunikation-schuleintritt/eltern-neu-in-zuerich.persona.md) verweist über `relations.journeys` zurück. Die Hinweise in `persona_hint` bleiben unverändert. Der Regressionstest bildet die frühere Abweichung mit temporären Kopien nach.
 
 ## 2. Wer den Cross-Lint besitzt: personakit
 
@@ -40,4 +40,4 @@ Journey-Atome und Factoids sind beinahe dasselbe (kleinste belegte Aussage mit Q
 
 **Konvention:** Der Schlüssel ist (Erhebung, Teilnehmer-Code). Eine Erhebungsserie trägt in beiden Werkzeugen denselben Slug (Factoid-`source_id` = Journey-`sources[].id` bei Sammelquellen). Teilnehmer-Codes sind identisch (Factoid-`participant` = Code in Journey-Quelle und Atom-ID, z. B. `e1` ↔ `int-e1`, `e1-03`). Persona-`evidence[].ref` und Journey-`sources[].location` zeigen auf dieselbe Ablage. So lässt sich eine Aussage in beiden Werkzeugen bis zur Quelle zurückverfolgen, ohne dass eine Datei geteilt wird. **Erneut prüfen**, sobald eine reale Studie für Persona und Journey codiert wurde. Dann wäre ein Generator (Factoids → Atom-Entwürfe) besser als eine geteilte Datei, und erst danach lohnt sich ein Evidenz-Cross-Lint.
 
-**Offen:** journeykit-Beispiel angleichen, `--journeys` im MCP-Server, Statusabgleich (Journey `validated` auf Persona `proto`).
+**Offen:** `--journeys` im MCP-Server, Statusabgleich (Journey `validated` auf Persona `proto`).

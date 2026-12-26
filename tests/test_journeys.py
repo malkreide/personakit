@@ -45,7 +45,7 @@ def _set_persona(path: Path, pid: str) -> None:
 
 
 def test_examples_of_both_repos():
-    """Today the coupling is one-sided: the persona points to the journey, the journey names another persona."""
+    """Only the three journeys without a matching example persona should warn."""
     report = lint_workspace([PERSONAS], journeys=[JOURNEYS])
     assert {j.id for j in report.journeys} == {
         "kindergarteneintritt-eltern",
@@ -76,6 +76,23 @@ def test_examples_of_both_repos():
             "Journey «kindergarteneintritt-eltern-berufstaetig» (kindergarteneintritt/journey-berufstaetig.json)"
             " nennt unbekannte Persona «eltern-berufstaetig»",
         ),
+    ]
+    # the cross-lint adds findings, it does not change the persona and set rules
+    assert [f for f in report.findings if not f.code.startswith("K")] == lint_workspace([PERSONAS]).findings
+
+
+def test_aligned_examples_are_clean(kiga: Path):
+    """Both real fixture variants must agree with the persona, without test-time repairs."""
+    (kiga / "journey-berufstaetig.json").unlink()  # no persona for it in personakit's examples
+    assert _k(lint_workspace([PERSONAS], journeys=[kiga]).findings) == []
+
+
+def test_wrong_persona_in_both_variants(kiga: Path):
+    """Reproduce the former mismatch on temporary copies only."""
+    (kiga / "journey-berufstaetig.json").unlink()
+    for name in ("journey.json", "workshop-hypothese.json"):
+        _set_persona(kiga / name, "eltern-zugezogen")
+    assert _k(lint_workspace([PERSONAS], journeys=[kiga]).findings) == [
         (
             WARN,
             "K002",
@@ -98,16 +115,6 @@ def test_examples_of_both_repos():
             " – persona.id der Journey oder relations.journeys korrigieren",
         ),
     ]
-    # the cross-lint adds findings, it does not change the persona and set rules
-    assert [f for f in report.findings if not f.code.startswith("K")] == lint_workspace([PERSONAS]).findings
-
-
-def test_aligned_examples_are_clean(kiga: Path):
-    """After renaming persona.id in journeykit, the persona and its journey agree in both directions."""
-    for name in ("journey.json", "workshop-hypothese.json"):
-        _set_persona(kiga / name, "eltern-neu-in-zuerich")
-    (kiga / "journey-berufstaetig.json").unlink()  # no persona for it in personakit's examples
-    assert _k(lint_workspace([PERSONAS], journeys=[kiga]).findings) == []
 
 
 def test_unknown_journey():
@@ -179,7 +186,7 @@ def test_cli_lint_journeys(capsys):
         {"level": f.level, "code": f.code, "set": f.set_id, "persona": f.persona, "message": f.message}
         for f in sort_findings(report.findings)
     ]
-    assert "5 Journey(s): 0 Fehler, 6 Warnungen" in err
+    assert "5 Journey(s): 0 Fehler, 3 Warnungen" in err
     assert main([*args, "--strict"]) == 1
     capsys.readouterr()
     assert main(["lint", str(PERSONAS), "--journeys", str(JOURNEYS / "fehlt")]) == 2

@@ -28,7 +28,7 @@
     "synthetic": true
   },
   "persona": {
-    "id": "eltern-zugezogen",
+    "id": "eltern-neu-in-zuerich",
     "name": "Neu zugezogene Eltern (Hypothese)",
     "role": "Elternteil",
     "description": "Vermutlich die kritischste Gruppe, weil sie das System nicht kennt. Ohne Interview gebildet.",

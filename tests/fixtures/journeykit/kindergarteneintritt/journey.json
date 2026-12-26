@@ -33,7 +33,7 @@
     "synthetic": true
   },
   "persona": {
-    "id": "eltern-zugezogen",
+    "id": "eltern-neu-in-zuerich",
     "name": "Neu zugezogene Eltern",
     "role": "Elternteil",
     "description": "Familie, die in den letzten zwölf Monaten nach Zürich gezogen ist – aus einem anderen Kanton oder aus dem Ausland. Kennt das Zürcher Schulsystem nicht und weiss nicht, dass der Kindergarteneintritt automatisch erfasst wird. Verwaltungsbegriffe und Zuständigkeiten sind neu; teils ist Deutsch Zweitsprache.",
@@ -837,7 +837,7 @@
           "channel": "in_person",
           "touchpoint": "Stundenplan-Blatt für die ersten zwei Wochen",
           "counterpart": "Kindergarten-Lehrperson, Betreuung (Hort)",
-          "is_transition": false,
+          "is_transition": true,
           "thinking": [
             {
               "text": "Wer betreut das Kind am Nachmittag, wenn der Kindergarten nur halbtags ist?",
@@ -936,7 +936,7 @@
           "channel": "in_person",
           "touchpoint": "Quartalsheft mit Terminen, Kindergarten-Alltag",
           "counterpart": "Kindergarten-Lehrperson",
-          "is_transition": false,
+          "is_transition": true,
           "thinking": [
             {
               "text": "Jetzt wissen wir immer, was läuft – warum nicht schon vorher so?",
