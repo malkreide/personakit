@@ -97,14 +97,14 @@ def test_wrong_persona_in_both_variants(kiga: Path):
             WARN,
             "K002",
             "",
-            "Journey «kindergarteneintritt-eltern» (kindergarteneintritt/journey.json)"
+            "Journey «kindergarteneintritt-eltern» (journey.json)"
             " nennt unbekannte Persona «eltern-zugezogen»",
         ),
         (
             WARN,
             "K002",
             "",
-            "Journey «kindergarteneintritt-eltern» (kindergarteneintritt/workshop-hypothese.json)"
+            "Journey «kindergarteneintritt-eltern» (workshop-hypothese.json)"
             " nennt unbekannte Persona «eltern-zugezogen»",
         ),
         (
